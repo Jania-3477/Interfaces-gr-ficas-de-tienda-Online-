@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.proyectocontextualizacion.app">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/logo_tryonbeauty"
+        android:label="TryOn Beauty"
+        android:roundIcon="@drawable/logo_tryonbeauty"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.TryOnBeauty">
+
+        <activity android:name=".PerfilActivity" android:exported="false" />
+        <activity android:name=".RegistroActivity" android:exported="false" />
+        <activity android:name=".LoginActivity" android:exported="false" />
+        <activity android:name=".BienvenidaActivity" android:exported="false" />
+        <activity android:name=".SplashActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>

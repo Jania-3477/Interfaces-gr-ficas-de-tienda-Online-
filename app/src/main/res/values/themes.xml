@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TryOnBeauty" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Colores base -->
+        <item name="colorPrimary">#E91E63</item>
+        <item name="colorPrimaryVariant">#C2185B</item>
+        <item name="colorSecondary">#FF80AB</item>
+        <item name="android:windowBackground">#FFF8FB</item>
+    </style>
+</resources>

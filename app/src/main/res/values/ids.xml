@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="etNombre" type="id" />
+    <item name="etCorreo" type="id" />
+    <item name="btnRegistrar" type="id" />
+    <item name="gridProductos" type="id" />
+    <item name="ivItemImage" type="id" />
+    <item name="tvItemName" type="id" />
+    <item name="tvItemPrice" type="id" />
+</resources>

@@ -2,11 +2,34 @@ package com.proyectocontextualizacion.app
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.example.proyectocontextualizacion.R
+import android.widget.TextView
+import android.widget.Button
+import android.widget.Toast
+
+private val Any.activity_perfil: Any
+    get() {
+        TODO()
+    }
+private val Any.btnEditProfile: Int
+    get() {
+        TODO()
+    }
+private val Any.tvUserName: Int
+    get() {
+        TODO()
+    }
 
 class PerfilActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_perfil)
+
+        val tvNombre = findViewById<TextView>(R.id.tvUserName)
+        val btnEditar = findViewById<Button>(R.id.btnEditProfile)
+
+        tvNombre.text = "Bienvenida, Usuaria 💄"
+
+        btnEditar.setOnClickListener {
+            Toast.makeText(this, "Funcionalidad de edición próximamente", Toast.LENGTH_SHORT).show()
+        }
     }
 }

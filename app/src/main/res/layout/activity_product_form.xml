@@ -1,0 +1,90 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF5F8"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:padding="20dp"
+        android:background="@drawable/rounded_container">
+
+        <!-- Imagen del producto -->
+        <ImageView
+            android:id="@+id/ivProductPreview"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_gravity="center"
+            android:src="@drawable/labial"
+            android:contentDescription="Vista previa del producto"
+            android:background="@drawable/border"
+            android:scaleType="centerCrop"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Botón para elegir imagen -->
+        <Button
+            android:id="@+id/btnPickImage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Seleccionar Imagen"
+            android:backgroundTint="#F48FB1"
+            android:textColor="@android:color/white"
+            android:textAllCaps="false"
+            android:elevation="3dp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Nombre del producto -->
+        <EditText
+            android:id="@+id/etProductName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Labial"
+            android:backgroundTint="#E91E63"
+            android:textColorHint="#880E4F"
+            android:padding="10dp"
+            android:textSize="16sp"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Precio -->
+        <EditText
+            android:id="@+id/etProductPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Precio ($20.000)"
+            android:inputType="numberDecimal"
+            android:backgroundTint="#E91E63"
+            android:textColorHint="#880E4F"
+            android:padding="10dp"
+            android:textSize="16sp"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Descripción -->
+        <EditText
+            android:id="@+id/etProductDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Resistente a las manchas, mate, no se transfiere, de larga duración"
+            android:inputType="textMultiLine"
+            android:backgroundTint="#E91E63"
+            android:textColorHint="#880E4F"
+            android:padding="10dp"
+            android:minLines="3"
+            android:textSize="16sp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Botón Guardar -->
+        <Button
+            android:id="@+id/btnSaveProduct"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardar Producto"
+            android:backgroundTint="#E91E63"
+            android:textColor="@android:color/white"
+            android:textAllCaps="false"
+            android:elevation="4dp"
+            android:layout_marginTop="10dp" />
+    </LinearLayout>
+</ScrollView>

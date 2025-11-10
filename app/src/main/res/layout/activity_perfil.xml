@@ -1,31 +1,36 @@
-<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:padding="24dp"
     android:gravity="center"
-    android:background="#FFF5F8"
-    android:padding="24dp">
+    android:background="#FFF5F8">
 
     <ImageView
+        android:id="@+id/ivProfilePhoto"
         android:layout_width="120dp"
         android:layout_height="120dp"
         android:src="@drawable/logo_tryonbeauty"
-        android:layout_marginBottom="16dp" />
+        android:contentDescription="Foto de perfil"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/border"
+        android:scaleType="centerCrop" />
 
     <TextView
+        android:id="@+id/tvUserName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Bienvenida, Usuaria"
-        android:textColor="#D86B9B"
-        android:textSize="22sp"
-        android:layout_marginBottom="8dp"/>
+        android:text="Nombre de usuario"
+        android:textSize="20sp"
+        android:textColor="#B0003A"
+        android:layout_marginBottom="24dp" />
 
-    <TextView
-        android:id="@+id/tvUserInfo"
-        android:layout_width="wrap_content"
+    <Button
+        android:id="@+id/btnEditProfile"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Correo: usuaria@tryonbeauty.com"
-        android:textSize="16sp"
-        android:textColor="#444" />
+        android:text="Editar perfil"
+        android:backgroundTint="#F48FB1"
+        android:textColor="@android:color/white" />
+
 </LinearLayout>

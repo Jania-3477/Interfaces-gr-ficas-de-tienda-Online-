@@ -4,7 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
-import com.example.proyectocontextualizacion.R
+import com.example.proyectocontextualizacion.app.R
 
 class SplashActivity : AppCompatActivity() {
 
@@ -12,7 +12,7 @@ class SplashActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
 
-        // encuentra el ImageView y anima su alpha (funciona sin viewBinding)
+
         val logo = findViewById<ImageView>(R.id.logo)
         logo.alpha = 0f
         logo.animate().alpha(1f).setDuration(1200).withEndAction {

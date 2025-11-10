@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.proyectocontextualizacion.app">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="true"
@@ -10,12 +9,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TryOnBeauty">
 
-        <activity android:name=".PerfilActivity" android:exported="false" />
-        <activity android:name=".RegistroActivity" android:exported="false" />
-        <activity android:name=".LoginActivity" android:exported="false" />
-        <activity android:name=".BienvenidaActivity" android:exported="false" />
-        <activity android:name=".SplashActivity" android:exported="false" />
-        <activity android:name=".MainActivity" android:exported="true">
+        <activity android:name=".ui.theme.AddEditProductActivity" android:exported="false" />
+        <activity android:name=".ui.theme.ProductsActivity" android:exported="false" />
+        <activity android:name=".ui.theme.CartActivity" android:exported="false" />
+        <activity android:name=".ui.theme.RegistroActivity" android:exported="false" />
+        <activity android:name=".ui.theme.LoginActivity" android:exported="false" />
+        <activity android:name=".ui.theme.BienvenidaActivity" android:exported="false" />
+        <activity android:name=".ui.theme.PerfilActivity" android:exported="false" />
+        <activity android:name=".ui.theme.SplashActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -23,4 +24,5 @@
         </activity>
 
     </application>
+
 </manifest>

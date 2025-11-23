@@ -1,6 +1,8 @@
 package com.proyectocontextualizacion.app
 
 import android.content.Context
+import com.proyectocontextualizacion.app.ProductRepository.getProducts
+import com.proyectocontextualizacion.app.ProductRepository.saveProducts
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -121,10 +123,10 @@ object ProductRepository {
 
 
     fun getCart(context: Context): MutableList<Product> {
-        if (cartCache != null) return cartCache!!
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (context != null) return context!! as MutableList<Product>
+        val prefs = context.getSharedPreferences(context, Context.MODE_PRIVATE)
         val raw = prefs.getString(KEY_CART, null)
-        cartCache = mutableListOf()
+        context = mutableListOf()
         if (raw != null) {
             val arr = JSONArray(raw)
             for (i in 0 until arr.length()) {
@@ -138,10 +140,10 @@ object ProductRepository {
                         "imageResName"
                     ) else null
                 )
-                cartCache!!.add(p)
+                context!!.add(p)
             }
         }
-        return cartCache!!
+        return context!!
     }
 
     fun saveCart(context: Context) {

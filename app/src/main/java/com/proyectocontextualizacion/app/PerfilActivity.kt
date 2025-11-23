@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.widget.TextView
 import android.widget.Button
 import android.widget.Toast
+import com.example.proyectocontextualizacion.app.R
 
 private val Any.activity_perfil: Any
     get() {

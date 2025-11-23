@@ -8,41 +8,11 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.proyectocontextualizacion.app.R
 import com.proyectocontextualizacion.app.models.CartItem
 import com.proyectocontextualizacion.app.models.Product
 
-private val Any.ivCartImage: Int
-    get() {
-        TODO()
-    }
-private val Any.btnRemove: Int
-    get() {
-        TODO()
-    }
-private val Any.btnQtyPlus: Int
-    get() {
-        TODO()
-    }
-private val Any.btnQtyMinus: Int
-    get() {
-        TODO()
-    }
-private val Any.tvCartPrice: Int
-    get() {
-        TODO()
-    }
-private val Any.tvCartQty: Int
-    get() {
-        TODO()
-    }
-private val Any.tvCartName: Int
-    get() {
-        TODO()
-    }
-private val Any.item_cart: Any
-    get() {
-        TODO()
-    }
+
 
 class CartAdapter(
     private val context: Context,

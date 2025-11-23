@@ -1,53 +1,53 @@
 package com.proyectocontextualizacion.app
 
-import android.content.Context
+import android.net.Uri
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.BaseAdapter
-import android.widget.ImageView
-import android.widget.TextView
-import androidx.core.content.ContextCompat
-import com.example.proyectocontextualizacion.app.R
-import com.proyectocontextualizacion.app.Utils
+import androidx.compose.ui.semantics.text
+import androidx.recyclerview.widget.RecyclerView
+import com.proyectocontextualizacion.app.databinding.ItemProductBinding
+import java.text.NumberFormat
+import java.util.*
 
-private val Unit.tvItemPrice: Int
-    get() {
-        TODO()
-    }
-private val Unit.tvItemName: Int
-    get() {
-        TODO()
-    }
-private val Unit.ivItemImage: Int
-    get() {
-        TODO()
+class ProductAdapter(
+    private var products: List<Product>,
+    private val onProductClick: (Product) -> Unit,
+    private val onDeleteClick: (Product) -> Unit
+) : RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductViewHolder {
+        val binding = ItemProductBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return ProductViewHolder(binding)
     }
 
-class ProductAdapter(private val ctx: Context, private val items: List<Product>) : BaseAdapter() {
-    override fun getCount(): Int = items.size
-    override fun getItem(position: Int): Any = items[position]
-    override fun getItemId(position: Int): Long = items[position].id.toLong()
+    override fun onBindViewHolder(holder: ProductViewHolder, position: Int) {
+        val product = products[position]
+        holder.bind(product)
+    }
 
-    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-        val view = convertView ?: LayoutInflater.from(ctx).inflate(R.layout.item_product_grid, parent, false)
-        val iv = view.findViewById<ImageView>(R.id.ivItemImage)
-        val tvName = view.findViewById<TextView>(R.id.tvItemName)
-        val tvPrice = view.findViewById<TextView>(R.id.tvItemPrice)
+    override fun getItemCount(): Int = products.size
 
-        val p = items[position]
-        tvName.text = p.name
-        tvPrice.text = Utils.formatCurrency(p.price)
+    fun updateProducts(newProducts: List<com.proyectocontextualizacion.app.data.modelimport.Product>) {
+        products = newProducts
+        notifyDataSetChanged()
+    }
 
+    inner class ProductViewHolder(private val binding: ItemProductBinding) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(product: Product) {
+            binding.tvProductName.text = product.name
 
-        if (!p.imageResName.isNullOrEmpty()) {
-            val resId = ctx.resources.getIdentifier(p.imageResName, "drawable", ctx.packageName)
-            if (resId != 0) iv.setImageDrawable(ContextCompat.getDrawable(ctx, resId))
-            else iv.setImageResource(R.drawable.ic_launcher_foreground)
-        } else {
-            iv.setImageResource(R.drawable.ic_launcher_foreground)
+            // Formatear el precio como moneda local
+            val format: NumberFormat = NumberFormat.getCurrencyInstance(Locale.getDefault())
+            binding.tvProductPrice.text = format.format(product.price)
+
+            // Cargar imagen desde URI
+            product.imageUri?.let {
+                binding.ivProductImage.setImageURI(Uri.parse(it))
+            } ?: binding.ivProductImage.setImageResource(R.drawable.ic_placeholder)
+
+            // Listeners
+            binding.root.setOnClickListener { onProductClick(product) }
+            binding.btnDeleteProduct.setOnClickListener { onDeleteClick(product) }
         }
-
-        return view
     }
 }
